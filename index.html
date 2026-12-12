@@ -2416,14 +2416,14 @@ body.mz-lock { overflow: hidden; }
 
 <!-- Print fallback brochure (used only if jsPDF fails to load) -->
 <div id="printBrochure"></div>
-
+  
 <script>
 /* =====================================================
    AI SAFARI GUIDE - API KEY (local testing only)
    Paste your Anthropic API key between the quotes below.
    Do not publish a real key on a live website.
    ===================================================== */
-const ANTHROPIC_API_KEY = 'YOUR_API_KEY_HERE';
+const ANTHROPIC_API_KEY = 'PROXY_MANAGED';
 
 /* =====================================================
    DATA
@@ -3780,13 +3780,10 @@ window.sgOnLang = () => { if (sgEl('sgMsgs')) sgGreeting(); };
 
 /* ---------- API call ---------- */
 async function sgCallClaude(){
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
+const res = await fetch('https://misozi-ai-proxy.robertngoga266.workers.dev', {
     method: 'POST',
     headers: {
-      'content-type': 'application/json',
-      'x-api-key': ANTHROPIC_API_KEY,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
+      'content-type': 'application/json'
     },
     body: JSON.stringify({
       model: CLAUDE_MODEL,
