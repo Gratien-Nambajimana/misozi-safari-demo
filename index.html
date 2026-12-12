@@ -1936,6 +1936,35 @@ body.mz-lock { overflow: hidden; }
   #printBrochure .tk-notch { background: #fff; }
 }
 
+/* ===== Two-step verified booking: request summary, confirmed e-ticket, staff desk ===== */
+.tk-req-title { font: 700 17px/1.3 'Fraunces', Georgia, serif; color: #1c3a26; margin: 0 0 10px; }
+.tk-ref { margin: 12px 0 4px; padding: 10px 12px; background: #fbf8f2; border: 1px dashed #d9c294; border-radius: 12px; }
+.tk-ref .tk-id { font-size: 22px; }
+.tk-steps { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; line-height: 1.4; counter-reset: tkstep; }
+.tk-steps li { counter-increment: tkstep; position: relative; padding: 4px 0 4px 30px; }
+.tk-steps li::before { content: counter(tkstep); position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #f4ecdc; color: #1c3a26; font-weight: 700; font-size: 11px; display: grid; place-items: center; }
+.tk-steps li.is-done::before { content: '\2713'; background: #25D366; color: #fff; }
+.tk-notice { margin: 12px 0 14px; font-size: 12px; line-height: 1.45; color: #a95521; background: #fff4e6; border: 1px solid #f3cfa9; border-radius: 10px; padding: 8px 10px; }
+.tk-status.is-paid { color: #fff; background: #1c3a26; border-color: #1c3a26; text-transform: uppercase; letter-spacing: .06em; }
+.tk-status.is-paid::before { background: #25D366; }
+.tk-status.is-bad { color: #9b2c1f; background: #fdecea; border-color: #f2b8b0; }
+.tk-status.is-bad::before { background: #c0392b; }
+.tk-stub-center { flex-direction: column; text-align: center; padding: 6px 16px 18px; }
+.tk-qr-lg { width: 230px; height: 230px; }
+.tk-verified { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 11.5px; font-weight: 700; color: #1c3a26; background: #eef4ef; border: 1px solid #d5e4d8; border-radius: 999px; padding: 4px 10px; }
+.tk-invalid { padding-bottom: 16px; }
+.tk-invalid p { font-size: 14px; color: #4a5d50; line-height: 1.5; margin: 10px 0 4px; }
+.mz-btn:disabled { opacity: .5; cursor: not-allowed; }
+.sf-key { border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; line-height: 1.45; background: #eef4ef; border: 1px solid #d5e4d8; }
+.sf-key.is-warn { background: #fff4e6; border-color: #f3cfa9; }
+.sf-key p { margin: 6px 0 0; }
+.sf-code { display: block; width: 100%; margin-top: 8px; font: 11.5px/1.4 'Courier New', ui-monospace, monospace; background: #fff; border: 1px solid #e9dbbd; border-radius: 10px; padding: 8px; resize: none; color: #13281a; }
+.sf-links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.sf-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; font-weight: 600; color: #24482f; }
+.sf-check input { accent-color: #c96a2e; width: 1.05rem; height: 1.05rem; margin-top: 2px; flex-shrink: 0; }
+#sfOut { margin-top: 16px; }
+@media (max-width: 400px) { .tk-qr-lg { width: 200px; height: 200px; } }
+
 /* ===== AI Safari Guide chat widget ===== */
 #waFloat { bottom: 88px !important; }
 .sg-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; align-items: center; gap: 10px;
@@ -2379,34 +2408,98 @@ body.mz-lock { overflow: hidden; }
     <form id="tkDetails" class="tk-details" novalidate>
       <div class="tk-dhead">
         <span class="tk-logo tk-logo-light"><img src="images/logo (1).webp" alt="Misozi Safari Tours" onerror="this.parentNode.innerHTML = TK_FALLBACK_LOGO"></span>
-        <div><div class="tk-brand">Misozi Safari Tours</div><div id="tkTitle" class="tk-type" data-i18n="tk_title">Digital Safari Ticket</div></div>
+        <div><div class="tk-brand">Misozi Safari Tours</div><div id="tkTitle" class="tk-type" data-i18n="tk_title">Safari Booking Request</div></div>
       </div>
-      <p class="tk-dsub" data-i18n="tk_details_sub">Add your details to create your boarding pass.</p>
+      <p class="tk-dsub" data-i18n="tk_details_sub">Step 1 of 2 · Send us your booking request. Your QR e-ticket is issued only after your booking is confirmed and paid.</p>
       <div id="tkSummary" class="tk-summary"></div>
       <div class="mz-grid">
         <label class="mz-full"><span class="mz-label" data-i18n="tk_f_name">Your full name</span>
           <input id="tkName" class="mz-input" required autocomplete="name"></label>
+        <label><span class="mz-label" data-i18n="tk_f_email">Email</span>
+          <input id="tkEmail" type="email" class="mz-input" autocomplete="email" placeholder="you@example.com"></label>
+        <label><span class="mz-label" data-i18n="tk_f_phone">WhatsApp / phone (with country code)</span>
+          <input id="tkPhone" type="tel" inputmode="tel" class="mz-input" autocomplete="tel" maxlength="22" placeholder="+44 7700 900123"></label>
+        <p class="mz-full mz-hint" data-i18n="tk_f_contact_hint">Add at least one so we can send your confirmation and payment link.</p>
         <label><span class="mz-label" data-i18n="tk_f_date">Tour date</span>
           <input id="tkDate" type="date" class="mz-input"></label>
         <label><span class="mz-label" data-i18n="tk_f_guests">Number of guests</span>
           <input id="tkGuests" type="number" class="mz-input" min="1" max="10" value="2"></label>
       </div>
-      <button type="submit" class="mz-btn mz-btn-dark"><span data-i18n="tk_create">Create my ticket</span></button>
+      <button type="submit" class="mz-btn mz-btn-dark"><span data-i18n="tk_create">Submit booking request</span></button>
     </form>
 
-    <!-- Step 2: the ticket -->
+    <!-- Step 1 result: booking request received (unpaid - no QR code) -->
     <div id="tkView" hidden>
       <div id="tkCard"></div>
-      <div class="mz-two tk-actions">
-        <button type="button" id="tkPrint" class="mz-btn mz-btn-light">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
-          <span data-i18n="tk_print">Print / Save Ticket</span></button>
-        <button type="button" id="tkConfirm" class="mz-btn mz-btn-wa">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
-          <span data-i18n="tk_confirm">Confirm &amp; Send to WhatsApp</span></button>
-      </div>
+      <button type="button" id="tkConfirm" class="mz-btn mz-btn-wa">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        <span data-i18n="tk_confirm">Confirm &amp; Request Payment Link on WhatsApp</span></button>
+      <button type="button" id="tkPrint" class="mz-btn mz-btn-light">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
+        <span data-i18n="tk_print">Print / Save Request Summary</span></button>
       <button type="button" id="tkEdit" class="mz-link tk-edit" data-i18n="tk_edit">✎ Edit details</button>
-      <p class="mz-note mz-center" data-i18n="tk_note">Your ticket is valid once our team confirms it on WhatsApp. Tip: choose "Save as PDF" in the print window to keep it on your phone.</p>
+      <p class="mz-note mz-center" data-i18n="tk_note">No payment is taken on this website. Our team replies on WhatsApp (+250 791 737 387) with availability and a secure payment link.</p>
+    </div>
+
+    <!-- Step 2: verified CONFIRMED & PAID e-ticket (opened from a staff-signed ?ticket= link) -->
+    <div id="tkVerified" hidden>
+      <div id="tkvCard"></div>
+      <div id="tkvActions">
+        <button type="button" id="tkvPrint" class="mz-btn mz-btn-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M7 14h10v7H7z"/></svg>
+          <span data-i18n="tkv_print">Print / Save E-Ticket</span></button>
+        <p class="mz-note mz-center" data-i18n="tkv_note">Tip: choose "Save as PDF" in the print window to keep your e-ticket on your phone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STAFF DESK: ISSUE CONFIRMED E-TICKETS (open the site with ?staff) ============ -->
+<div id="staffModal" class="mz-backdrop" aria-hidden="true">
+  <div class="mz-modal" role="dialog" aria-modal="true" aria-labelledby="sfTitle">
+    <div class="mz-head">
+      <div>
+        <div class="mz-kicker">Misozi staff only</div>
+        <h2 id="sfTitle" class="mz-title">Issue Confirmed E-Ticket</h2>
+        <p class="mz-sub">Use only after the guest's payment has been received.</p>
+      </div>
+      <button type="button" class="mz-x" data-close-modal aria-label="Close">×</button>
+    </div>
+    <div class="mz-body">
+      <div id="sfKeyBox" class="sf-key"></div>
+      <form id="sfForm" novalidate>
+        <span class="mz-label">Quick fill (optional)</span>
+        <textarea id="sfPaste" class="mz-input" rows="3" placeholder="Paste the guest's WhatsApp booking request here..."></textarea>
+        <button type="button" id="sfParse" class="mz-link" style="margin-top:6px">↧ Fill the form from the pasted message</button>
+        <div class="mz-grid mz-mt">
+          <label><span class="mz-label">Booking Reference</span>
+            <input id="sfRef" class="mz-input" required placeholder="MSZ-2026-XXXX" autocomplete="off" style="text-transform:uppercase"></label>
+          <label><span class="mz-label">Guest full name</span>
+            <input id="sfName" class="mz-input" required autocomplete="off"></label>
+          <label class="mz-full"><span class="mz-label">Destination / package</span>
+            <input id="sfDest" class="mz-input" required list="sfDestList" autocomplete="off" placeholder="e.g. Volcanoes National Park; Twin Lakes Burera &amp; Ruhondo">
+            <datalist id="sfDestList"></datalist></label>
+          <label><span class="mz-label">Travel date</span>
+            <input id="sfStart" type="date" class="mz-input" required></label>
+          <label><span class="mz-label">End date (optional)</span>
+            <input id="sfEnd" type="date" class="mz-input"></label>
+          <label><span class="mz-label">Number of guests</span>
+            <input id="sfGuests" type="number" class="mz-input" min="1" max="99" value="2" required></label>
+          <label><span class="mz-label">Guest WhatsApp (optional)</span>
+            <input id="sfPhone" type="tel" class="mz-input" autocomplete="off" placeholder="+44 7700 900123"></label>
+          <label class="mz-full sf-check"><input id="sfPaid" type="checkbox"> I confirm that payment for this booking has been received.</label>
+        </div>
+        <button type="submit" id="sfIssue" class="mz-btn mz-btn-dark">Create signed e-ticket link</button>
+      </form>
+      <div id="sfOut" hidden>
+        <span class="mz-label">Guest's e-ticket link</span>
+        <textarea id="sfLink" class="sf-code" rows="3" readonly></textarea>
+        <div class="mz-two">
+          <button type="button" id="sfCopy" class="mz-btn mz-btn-light">Copy link</button>
+          <a id="sfOpen" class="mz-btn mz-btn-light" target="_blank" rel="noopener">Preview ticket</a>
+        </div>
+        <button type="button" id="sfWa" class="mz-btn mz-btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg><span>Send e-ticket to guest on WhatsApp</span></button>
+      </div>
     </div>
   </div>
 </div>
@@ -3233,12 +3326,12 @@ Object.assign(I18N.fr, {
 });
 
 /* ---------- Shared modal helpers ---------- */
-const MODALS = { partner: 'partnerModal', review: 'reviewModal', ticket: 'ticketModal' };
+const MODALS = { partner: 'partnerModal', review: 'reviewModal', ticket: 'ticketModal', staff: 'staffModal' };
 let lastFocus = null;
 function openModal(key){
   const m = document.getElementById(MODALS[key]); if (!m) return;
   lastFocus = document.activeElement;
-  if (key === 'partner') pmRender(); else if (key === 'review') rvRender(true);
+  if (key === 'partner') pmRender(); else if (key === 'review') rvRender(true); else if (key === 'staff') sfRender();
   m.classList.add('is-open'); m.setAttribute('aria-hidden', 'false'); document.body.classList.add('mz-lock');
   $('#mobileMenu').classList.add('hidden');
   setTimeout(() => { const f = m.querySelector('input, select, button.mz-chip, .tk-focus'); if (f) f.focus(); }, 120);
@@ -3409,50 +3502,126 @@ $('#rvCopy').onclick = async () => {
 window.mzOnLang = () => {
   if ($('#partnerModal').classList.contains('is-open')) pmRender();
   if ($('#reviewModal').classList.contains('is-open')) rvRender();
-  if ($('#ticketModal').classList.contains('is-open')) renderTicket();
+  if ($('#ticketModal').classList.contains('is-open')) { if (!$('#tkVerified').hidden) renderVerified(); else renderTicket(); }
 };
 
 
-/* ---------- Digital Safari Ticket (QR boarding pass) ----------
-   Every booking (tour-card "Book now", navbar "Book", Trip Builder "Send Trip Request")
-   opens this ticket first. WhatsApp only opens from "Confirm & Send to WhatsApp". */
+/* ---------- Two-Step Verified Booking Flow ----------
+   STEP 1 - unpaid booking request:
+     Tour-card "Book now", navbar "Book" and Trip Builder "Send Trip Request" collect the
+     guest's details, create a Booking Reference (MSZ-YYYY-XXXX) and show
+     "Booking Request Received - Awaiting Confirmation & Payment". NO QR code is created.
+     "Confirm & Request Payment Link on WhatsApp" sends the request to +250 791 737 387.
+   STEP 2 - confirmed & paid e-ticket:
+     After payment, staff open the site with ?staff at the end of the address
+     (e.g. https://your-site/?staff), fill in or paste the booking, and create a
+     digitally signed e-ticket link (index.html?ticket=...). Only a link whose signature
+     matches MISOZI_TICKET_PUBLIC_KEY shows the "CONFIRMED & PAID" e-ticket and its QR code.
+     The private signing key is never in this file (it stays on the staff device),
+     so visitors cannot create or edit tickets themselves. */
+
+/* PUBLIC key used to check e-tickets - safe to publish. Copy it from the staff panel
+   (open your site with ?staff) and paste it here in place of null. */
+const MISOZI_TICKET_PUBLIC_KEY = null;
+/* Web address used inside e-ticket links and QR codes. Leave '' to use this page's own
+   address, or set your live address, e.g. 'https://yourname.github.io/misozi/' */
+const TICKET_BASE_URL = '';
+const TICKET_STATUS = 'CONFIRMED & PAID';
+
 Object.assign(I18N.en, {
   wa_booking:'Booking ID', tk_book:'Book now',
-  tk_title:'Digital Safari Ticket', tk_status:'Awaiting confirmation', tk_status_sent:'Sent on WhatsApp · awaiting confirmation',
-  tk_details_sub:'Add your details to create your boarding pass.',
-  tk_f_name:'Your full name', tk_f_date:'Tour date', tk_f_guests:'Number of guests', tk_create:'Create my ticket', tk_edit:'✎ Edit details',
-  tk_guest:'Guest', tk_date:'Date', tk_guests:'Guests', tk_total:'Total (est.)', tk_tours:'Tour(s)', tk_pickup:'Pickup point',
+  tk_title:'Safari Booking Request',
+  tk_details_sub:'Step 1 of 2 · Send us your booking request. Your QR e-ticket is issued only after your booking is confirmed and paid.',
+  tk_f_name:'Your full name', tk_f_email:'Email', tk_f_phone:'WhatsApp / phone (with country code)',
+  tk_f_contact_hint:'Add at least one so we can send your confirmation and payment link.',
+  tk_f_date:'Tour date', tk_f_guests:'Number of guests', tk_create:'Submit booking request', tk_edit:'✎ Edit details',
+  tk_req_title:'Booking Request Received — Awaiting Confirmation & Payment',
+  tk_status:'Unpaid · awaiting confirmation', tk_status_sent:'Sent on WhatsApp · awaiting payment link',
+  tk_ref:'Booking Reference', tk_guest:'Guest', tk_date:'Travel date', tk_guests:'Guests', tk_contact:'Contact',
+  tk_total:'Total (est.)', tk_tours:'Package / destination', tk_pickup:'Pickup point',
   tk_pick_musanze:'Musanze Food Court - look for guides in beige Misozi Safari t-shirts', tk_pick_kigali:'Kigali - hotel or airport pickup (address confirmed on WhatsApp)',
-  tk_id:'Booking ID', tk_scan:'Show this QR code to your Misozi guide at pickup.', tk_direct:'Booked direct with a local Rwandan operator',
-  tk_print:'Print / Save Ticket', tk_confirm:'Confirm & Send to WhatsApp',
-  tk_note:'Your ticket is valid once our team confirms it on WhatsApp. Tip: choose "Save as PDF" in the print window to keep it on your phone.',
-  tk_need_name:'Please enter your name for the ticket.', tk_pick_first:'Pick at least one tour first - tap "Book now" on a tour or use the Trip Builder.',
-  tk_past:'Please choose a date from today onwards.'
+  tk_next:'What happens next',
+  tk_step1:'Tap the green button to send this request to our team on WhatsApp.',
+  tk_step2:'We confirm availability and permits, then send you a secure payment link.',
+  tk_step3:'Once payment is received, you get your official e-ticket with QR code.',
+  tk_not_ticket:'This is a booking request, not a ticket. Please keep your Booking Reference.',
+  tk_direct:'Booked direct with a local Rwandan operator',
+  tk_print:'Print / Save Request Summary', tk_confirm:'Confirm & Request Payment Link on WhatsApp',
+  tk_note:'No payment is taken on this website. Our team replies on WhatsApp (+250 791 737 387) with availability and a secure payment link.',
+  tk_need_name:'Please enter your full name.', tk_need_contact:'Please add an email or a WhatsApp / phone number.',
+  tk_bad_email:'Please check your email address.', tk_bad_phone:'Please check your phone number (include the country code).',
+  tk_pick_first:'Pick at least one tour first - tap "Book now" on a tour or use the Trip Builder.',
+  tk_past:'Please choose a date from today onwards.',
+  tkr_wa_hello:'Hello Misozi Safari Tours! I would like to book this safari. Please confirm availability and send me a secure payment link.',
+  tkr_fullname:'Full name', tkr_email:'Email', tkr_phone:'WhatsApp / phone', tkr_date:'Travel date', tkr_pkg:'Package / destination',
+  tkr_status:'Status: unpaid booking request - awaiting confirmation & payment link.',
+  tkv_type:'CONFIRMED & PAID — MISOZI SAFARI E-TICKET', tkv_check:'E-ticket check', tkv_checking:'Checking your e-ticket...',
+  tkv_status:'Confirmed & paid', tkv_ref:'Reference ID', tkv_dest:'Destination / package', tkv_issued:'Issued',
+  tkv_scan:'Show this QR code to your Misozi guide at pickup.', tkv_verified:'Verified digital e-ticket',
+  tkv_print:'Print / Save E-Ticket',
+  tkv_note:'Tip: choose "Save as PDF" in the print window to keep your e-ticket on your phone. Scanning the QR code opens this verified ticket.',
+  tkv_bad_title:'This e-ticket could not be verified',
+  tkv_bad_text:'The link may be incomplete or changed. Please message Misozi Safari on WhatsApp (+250 791 737 387) with your Booking Reference.',
+  tkv_nokey_title:'E-ticket checking is not switched on yet',
+  tkv_nokey_text:'Please message Misozi Safari on WhatsApp (+250 791 737 387) to confirm your booking.',
+  tkv_nocrypto_text:'Your browser could not check this e-ticket. Please open the link in an up-to-date browser.',
+  tkv_contact:'Message us on WhatsApp'
 });
 Object.assign(I18N.fr, {
   wa_booking:'N° de réservation', tk_book:'Réserver',
-  tk_title:'Billet safari numérique', tk_status:'En attente de confirmation', tk_status_sent:'Envoyé sur WhatsApp · en attente de confirmation',
-  tk_details_sub:'Ajoutez vos informations pour créer votre carte d\'embarquement.',
-  tk_f_name:'Votre nom complet', tk_f_date:'Date du circuit', tk_f_guests:'Nombre de voyageurs', tk_create:'Créer mon billet', tk_edit:'✎ Modifier',
-  tk_guest:'Voyageur', tk_date:'Date', tk_guests:'Voyageurs', tk_total:'Total (estimé)', tk_tours:'Circuit(s)', tk_pickup:'Point de prise en charge',
+  tk_title:'Demande de réservation safari',
+  tk_details_sub:'Étape 1 sur 2 · Envoyez-nous votre demande de réservation. Votre e-billet avec QR code est émis uniquement après confirmation et paiement.',
+  tk_f_name:'Votre nom complet', tk_f_email:'E-mail', tk_f_phone:'WhatsApp / téléphone (avec indicatif pays)',
+  tk_f_contact_hint:'Indiquez au moins l\'un des deux pour recevoir la confirmation et le lien de paiement.',
+  tk_f_date:'Date du circuit', tk_f_guests:'Nombre de voyageurs', tk_create:'Envoyer la demande de réservation', tk_edit:'✎ Modifier',
+  tk_req_title:'Demande de réservation reçue — En attente de confirmation et de paiement',
+  tk_status:'Non payé · en attente de confirmation', tk_status_sent:'Envoyé sur WhatsApp · en attente du lien de paiement',
+  tk_ref:'Référence de réservation', tk_guest:'Voyageur', tk_date:'Date du voyage', tk_guests:'Voyageurs', tk_contact:'Contact',
+  tk_total:'Total (estimé)', tk_tours:'Forfait / destination', tk_pickup:'Point de prise en charge',
   tk_pick_musanze:'Musanze Food Court - repérez nos guides en t-shirt beige Misozi Safari', tk_pick_kigali:'Kigali - prise en charge à l\'hôtel ou à l\'aéroport (adresse confirmée sur WhatsApp)',
-  tk_id:'N° de réservation', tk_scan:'Présentez ce QR code à votre guide Misozi lors de la prise en charge.', tk_direct:'Réservé en direct auprès d\'un opérateur rwandais local',
-  tk_print:'Imprimer / enregistrer le billet', tk_confirm:'Confirmer et envoyer sur WhatsApp',
-  tk_note:'Votre billet est valable dès que notre équipe le confirme sur WhatsApp. Astuce : choisissez « Enregistrer au format PDF » dans la fenêtre d\'impression pour le garder sur votre téléphone.',
-  tk_need_name:'Veuillez saisir votre nom pour le billet.', tk_pick_first:'Choisissez d\'abord au moins un circuit - touchez « Réserver » sur un circuit ou utilisez le créateur de voyage.',
-  tk_past:'Veuillez choisir une date à partir d\'aujourd\'hui.'
+  tk_next:'Prochaines étapes',
+  tk_step1:'Touchez le bouton vert pour envoyer cette demande à notre équipe sur WhatsApp.',
+  tk_step2:'Nous confirmons les disponibilités et les permis, puis vous envoyons un lien de paiement sécurisé.',
+  tk_step3:'Dès réception du paiement, vous recevez votre e-billet officiel avec QR code.',
+  tk_not_ticket:'Ceci est une demande de réservation, pas un billet. Conservez votre référence de réservation.',
+  tk_direct:'Réservé en direct auprès d\'un opérateur rwandais local',
+  tk_print:'Imprimer / enregistrer le résumé', tk_confirm:'Confirmer et demander le lien de paiement sur WhatsApp',
+  tk_note:'Aucun paiement n\'est effectué sur ce site. Notre équipe vous répond sur WhatsApp (+250 791 737 387) avec les disponibilités et un lien de paiement sécurisé.',
+  tk_need_name:'Veuillez saisir votre nom complet.', tk_need_contact:'Veuillez indiquer un e-mail ou un numéro WhatsApp / téléphone.',
+  tk_bad_email:'Veuillez vérifier votre adresse e-mail.', tk_bad_phone:'Veuillez vérifier votre numéro (avec l\'indicatif pays).',
+  tk_pick_first:'Choisissez d\'abord au moins un circuit - touchez « Réserver » sur un circuit ou utilisez le créateur de voyage.',
+  tk_past:'Veuillez choisir une date à partir d\'aujourd\'hui.',
+  tkr_wa_hello:'Bonjour Misozi Safari Tours ! Je souhaite réserver ce safari. Merci de confirmer les disponibilités et de m\'envoyer un lien de paiement sécurisé.',
+  tkr_fullname:'Nom complet', tkr_email:'E-mail', tkr_phone:'WhatsApp / téléphone', tkr_date:'Date du voyage', tkr_pkg:'Forfait / destination',
+  tkr_status:'Statut : demande de réservation non payée - en attente de confirmation et du lien de paiement.',
+  tkv_type:'CONFIRMÉ ET PAYÉ — E-BILLET MISOZI SAFARI', tkv_check:'Vérification du e-billet', tkv_checking:'Vérification de votre e-billet...',
+  tkv_status:'Confirmé et payé', tkv_ref:'Référence', tkv_dest:'Forfait / destination', tkv_issued:'Émis le',
+  tkv_scan:'Présentez ce QR code à votre guide Misozi lors de la prise en charge.', tkv_verified:'E-billet numérique vérifié',
+  tkv_print:'Imprimer / enregistrer le e-billet',
+  tkv_note:'Astuce : choisissez « Enregistrer au format PDF » dans la fenêtre d\'impression pour garder votre e-billet sur votre téléphone. Scanner le QR code ouvre ce billet vérifié.',
+  tkv_bad_title:'Ce e-billet n\'a pas pu être vérifié',
+  tkv_bad_text:'Le lien est peut-être incomplet ou modifié. Écrivez à Misozi Safari sur WhatsApp (+250 791 737 387) avec votre référence de réservation.',
+  tkv_nokey_title:'La vérification des e-billets n\'est pas encore activée',
+  tkv_nokey_text:'Écrivez à Misozi Safari sur WhatsApp (+250 791 737 387) pour confirmer votre réservation.',
+  tkv_nocrypto_text:'Votre navigateur n\'a pas pu vérifier ce e-billet. Ouvrez le lien dans un navigateur à jour.',
+  tkv_contact:'Nous écrire sur WhatsApp'
 });
 
 const TK_FALLBACK_LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1c3a26"/><path d="M5 28 L14 16 L19 22 L25 12 L35 28 Z" fill="#e9dbbd"/><circle cx="29" cy="11" r="3.2" fill="#f0b445"/></svg>';
-let booking = null;   // { tours:[ids], source:'card'|'builder', name, n, start, end, id, sig, sent }
+let booking = null;    // { tours:[ids], source:'card'|'builder', name, email, phone, n, start, end, id, sig, sent }
+let verified = null;   // { state:'checking'|'ok'|'invalid'|'nokey'|'nocrypto', p, token }
 
+const tkEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const tkLogo = () => `<span class="tk-logo"><img src="${LOGO_SRC}" alt="Misozi Safari Tours" onerror="this.parentNode.innerHTML = TK_FALLBACK_LOGO"></span>`;
+
+/* Booking Reference, e.g. MSZ-2026-K7Q4 (no look-alike characters such as 0/O or 1/I) */
 function newBookingId(){
-  const d = new Date();
-  const ymd = String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-  let n;
-  try { n = 1000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 9000); } catch (e) { n = Math.floor(1000 + Math.random() * 9000); }
-  return `MZS-${ymd}-${n}`;
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r;
+  try { r = crypto.getRandomValues(new Uint32Array(4)); }
+  catch (e) { r = [0, 0, 0, 0].map(() => Math.floor(Math.random() * 4294967296)); }
+  return `MSZ-${new Date().getFullYear()}-` + Array.from(r, v => A[v % A.length]).join('');
 }
 /* Same pricing rules as the Trip Builder (incl. 15% combo for 2+ tours in one region) */
 function bookingQuote(b){
@@ -3481,43 +3650,40 @@ function ticketPickups(q){
   if ([...regions].some(r => r !== 'north')) out.push('kigali');
   return out;
 }
-/* Short on purpose: fewer characters = bigger, easier-to-scan QR squares */
-function ticketPayload(b, q){
-  const enPick = { musanze: 'Musanze Food Court', kigali: 'Kigali pickup' };
-  return [
-    'MISOZI SAFARI ' + b.id,
-    b.name + ' x' + q.n,
-    bookingDates(b),
-    q.lines.map(l => l.tour.name.en).join('; '),
-    money(q.total) + ' USD - ' + ticketPickups(q).map(k => enPick[k]).join('/')
-  ].join('\n');
-}
-/* Local QR (built into the page) - used if api.qrserver.com can't be reached */
-function qrSvgLocal(text){
+/* QR codes are drawn locally in the page (no outside QR service receives guest data) */
+function qrSvgLocal(text, ecc){
   try {
     qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
-    const qr = qrcode(0, 'M'); qr.addData(text, 'Byte'); qr.make();
-    return qr.createSvgTag({ cellSize: 4, margin: 4, scalable: true, alt: 'Booking QR code' });
+    const qr = qrcode(0, ecc || 'M'); qr.addData(text, 'Byte'); qr.make();
+    return qr.createSvgTag({ cellSize: 4, margin: 4, scalable: true, alt: 'E-ticket QR code' });
   } catch (e) { return ''; }
 }
+/* WhatsApp message for Step 1 (sent to +250 791 737 387) */
 function ticketMessage(b){
   const q = bookingQuote(b);
   return [
-    t('wa_hello'), '',
-    `*${t('wa_booking')}:* ${b.id}`,
-    `*${t('wa_name')}:* ${b.name}`,
+    t('tkr_wa_hello'), '',
+    `*${t('tk_ref')}:* ${b.id}`,
+    `*${t('tkr_fullname')}:* ${b.name}`,
+    b.email ? `*${t('tkr_email')}:* ${b.email}` : null,
+    b.phone ? `*${t('tkr_phone')}:* ${b.phone}` : null,
     `*${t('wa_group')}:* ${q.n} ${t('wa_people')}`,
-    `*${t('wa_dates')}:* ${bookingDates(b)}`, '',
-    `*${t('wa_tours')}:*`,
+    `*${t('tkr_date')}:* ${bookingDates(b)}`, '',
+    `*${t('tkr_pkg')}:*`,
     ...q.lines.map((l, i) => `${i+1}. ${l.tour.name[state.lang]} (${REGIONS[l.tour.region][state.lang]}) - ${money(l.final)}${l.combo ? ' [-15%]' : ''}`),
     '',
     q.discount > 0 ? `${t('discount')}: -${money(q.discount)}` : null,
     `*${t('wa_est')}:* ${money(q.total)} USD`, '',
-    t('wa_thanks')
+    t('tkr_status')
   ].filter(x => x !== null).join('\n');
 }
+function tkPane(which){
+  $('#tkDetails').hidden = which !== 'details';
+  $('#tkView').hidden = which !== 'request';
+  $('#tkVerified').hidden = which !== 'verified';
+}
 
-/* ----- Step 1: details ----- */
+/* ----- Step 1a: guest details ----- */
 function tkRenderSummary(){
   if (!booking) return;
   const n = Math.max(1, Math.min(10, parseInt($('#tkGuests').value, 10) || 1));
@@ -3527,22 +3693,31 @@ function tkRenderSummary(){
 }
 function tkShowDetails(){
   $('#tkName').value = booking.name || '';
+  $('#tkEmail').value = booking.email || '';
+  $('#tkPhone').value = booking.phone || '';
   $('#tkDate').value = booking.start || '';
   $('#tkDate').min = todayISO();
   $('#tkGuests').value = booking.n;
-  $('#tkName').classList.remove('mz-invalid'); $('#tkDate').classList.remove('mz-invalid');
+  ['tkName', 'tkEmail', 'tkPhone', 'tkDate'].forEach(id => document.getElementById(id).classList.remove('mz-invalid'));
   tkRenderSummary();
-  $('#tkDetails').hidden = false; $('#tkView').hidden = true;
-  setTimeout(() => (booking.name ? $('#tkDate') : $('#tkName')).focus(), 160);
+  tkPane('details');
+  setTimeout(() => (booking.name ? $('#tkEmail') : $('#tkName')).focus(), 160);
 }
 $('#tkGuests').addEventListener('input', tkRenderSummary);
-$('#tkName').addEventListener('input', () => $('#tkName').classList.remove('mz-invalid'));
+['tkName', 'tkEmail', 'tkPhone', 'tkDate'].forEach(id => document.getElementById(id).addEventListener('input', () => {
+  document.getElementById(id).classList.remove('mz-invalid');
+  if (id === 'tkEmail' || id === 'tkPhone') { $('#tkEmail').classList.remove('mz-invalid'); $('#tkPhone').classList.remove('mz-invalid'); }
+}));
 $('#tkDetails').addEventListener('submit', e => {
   e.preventDefault();
-  const name = $('#tkName').value.trim(), date = $('#tkDate').value;
-  if (!name) { $('#tkName').classList.add('mz-invalid'); $('#tkName').focus(); return toast(t('tk_need_name')); }
-  if (date && date < todayISO()) { $('#tkDate').classList.add('mz-invalid'); $('#tkDate').focus(); return toast(t('tk_past')); }
-  booking.name = name;
+  const bad = (id, msg) => { const el = document.getElementById(id); el.classList.add('mz-invalid'); el.focus(); toast(t(msg)); };
+  const name = $('#tkName').value.trim(), email = $('#tkEmail').value.trim(), phone = $('#tkPhone').value.trim(), date = $('#tkDate').value;
+  if (!name) return bad('tkName', 'tk_need_name');
+  if (!email && !phone) { $('#tkPhone').classList.add('mz-invalid'); return bad('tkEmail', 'tk_need_contact'); }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return bad('tkEmail', 'tk_bad_email');
+  if (phone && !/^\+?[\d\s().-]{7,22}$/.test(phone)) return bad('tkPhone', 'tk_bad_phone');
+  if (date && date < todayISO()) return bad('tkDate', 'tk_past');
+  booking.name = name; booking.email = email; booking.phone = phone;
   booking.n = Math.max(1, Math.min(10, parseInt($('#tkGuests').value, 10) || 1));
   if (date !== booking.start) { booking.start = date; if (booking.end && date && booking.end < date) booking.end = ''; }
   // keep the Trip Builder in sync so the guest doesn't retype anything
@@ -3551,51 +3726,44 @@ $('#tkDetails').addEventListener('submit', e => {
     $('#startDate').value = booking.start; $('#endDate').value = booking.end;
     setTravelers(booking.n);
   }
-  tkShowTicket();
+  tkShowRequest();
 });
 
-/* ----- Step 2: ticket ----- */
+/* ----- Step 1b: "Booking Request Received" (unpaid - deliberately NO QR code) ----- */
 function renderTicket(){
   if (!booking) return;
   if (!$('#tkDetails').hidden) return tkRenderSummary();
+  if ($('#tkView').hidden) return;
   const q = bookingQuote(booking);
-  const payload = ticketPayload(booking, q);
+  const contact = [booking.phone, booking.email].filter(Boolean).map(tkEsc).join('<br>');
   $('#tkCard').innerHTML = `<div class="tk-card">
-    <div class="tk-head">
-      <span class="tk-logo"><img src="${LOGO_SRC}" alt="Misozi Safari Tours" onerror="this.parentNode.innerHTML = TK_FALLBACK_LOGO"></span>
+    <div class="tk-head">${tkLogo()}
       <div><div class="tk-brand">Misozi Safari Tours</div><div class="tk-type">${t('tk_title')}</div></div>
     </div>
     <div class="tk-body">
+      <h3 class="tk-req-title">${t('tk_req_title')}</h3>
       <span class="tk-status${booking.sent ? ' is-sent' : ''}">${t(booking.sent ? 'tk_status_sent' : 'tk_status')}</span>
+      <div class="tk-ref"><span class="tk-k">${t('tk_ref')}</span><div class="tk-id">${tkEsc(booking.id)}</div></div>
       <div class="tk-grid">
-        <div class="tk-full"><span class="tk-k">${t('tk_guest')}</span><div class="tk-v tk-big">${sgEsc(booking.name)}</div></div>
-        <div><span class="tk-k">${t('tk_date')}</span><div class="tk-v">${sgEsc(bookingDates(booking))}</div></div>
+        <div class="tk-full"><span class="tk-k">${t('tk_guest')}</span><div class="tk-v tk-big">${tkEsc(booking.name)}</div></div>
+        <div><span class="tk-k">${t('tk_date')}</span><div class="tk-v">${tkEsc(bookingDates(booking))}</div></div>
         <div><span class="tk-k">${t('tk_guests')}</span><div class="tk-v">${q.n}</div></div>
+        <div class="tk-full"><span class="tk-k">${t('tk_contact')}</span><div class="tk-v" style="font-size:14px">${contact}</div></div>
         <div class="tk-full"><span class="tk-k">${t('tk_tours')}</span>
           <ul class="tk-tours">${q.lines.map(l => `<li>${l.tour.name[state.lang]} <small>· ${REGIONS[l.tour.region][state.lang]}</small></li>`).join('')}</ul></div>
-        <div><span class="tk-k">${t('tk_total')}</span><div class="tk-v tk-big">${money(q.total)} <small style="font:500 12px Inter,sans-serif">USD</small></div></div>
-        <div><span class="tk-k">${t('tk_id')}</span><div class="tk-v" style="font-family:'Courier New',monospace">${booking.id}</div></div>
+        <div class="tk-full"><span class="tk-k">${t('tk_total')}</span><div class="tk-v tk-big">${money(q.total)} <small style="font:500 12px Inter,sans-serif">USD</small></div></div>
         <div class="tk-full"><span class="tk-k">${t('tk_pickup')}</span>${ticketPickups(q).map(k => `<div class="tk-pick">📍 ${t('tk_pick_' + k)}</div>`).join('')}</div>
       </div>
-    </div>
-    <div class="tk-perf"><span class="tk-notch l"></span><span class="tk-notch r"></span></div>
-    <div class="tk-stub">
-      <div class="tk-qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&ecc=M&data=${encodeURIComponent(payload)}" width="180" height="180" alt="Booking QR code ${booking.id}"></div>
-      <div>
-        <span class="tk-k">${t('tk_id')}</span>
-        <div class="tk-id">${booking.id}</div>
-        <p class="tk-scan">${t('tk_scan')}</p>
-        <span class="tk-direct">✓ ${t('tk_direct')}</span>
-      </div>
+      <span class="tk-k">${t('tk_next')}</span>
+      <ol class="tk-steps">${['tk_step1', 'tk_step2', 'tk_step3'].map((k, i) => `<li class="${i === 0 && booking.sent ? 'is-done' : ''}">${t(k)}</li>`).join('')}</ol>
+      <p class="tk-notice">${t('tk_not_ticket')}</p>
     </div>
   </div>`;
-  const qrImg = $('#tkCard .tk-qr img');
-  qrImg.addEventListener('error', () => { const svg = qrSvgLocal(payload); if (svg) qrImg.parentNode.innerHTML = svg; });
 }
-function tkShowTicket(){
+function tkShowRequest(){
   const sig = JSON.stringify([booking.name, booking.tours, booking.n, booking.start, booking.end]);
-  if (!booking.id || booking.sig !== sig) { booking.id = newBookingId(); booking.sig = sig; booking.sent = false; }   // same trip -> same Booking ID
-  $('#tkDetails').hidden = true; $('#tkView').hidden = false;
+  if (!booking.id || booking.sig !== sig) { booking.id = newBookingId(); booking.sig = sig; booking.sent = false; }   // same trip -> same Booking Reference
+  tkPane('request');
   renderTicket();
   setTimeout(() => $('#tkConfirm').focus(), 160);
 }
@@ -3613,14 +3781,15 @@ function startBooking(tourIds, source){
   booking = {
     tours: ids, source,
     name: $('#travName').value.trim(),
+    email: prev ? prev.email || '' : '', phone: prev ? prev.phone || '' : '',
     n: source === 'builder' ? state.travelers : (same ? prev.n : state.travelers),
     start: source === 'builder' ? $('#startDate').value : (same ? prev.start : $('#startDate').value),
     end: source === 'builder' ? $('#endDate').value : '',
     id: same ? prev.id : null, sig: same ? prev.sig : null, sent: same ? prev.sent : false
   };
   openModal('ticket');
-  // Trip Builder with a name already filled in goes straight to the ticket; otherwise collect details first
-  if (source === 'builder' && booking.name) tkShowTicket(); else tkShowDetails();
+  // Trip Builder with name + contact already known goes straight to the request; otherwise collect details first
+  if (source === 'builder' && booking.name && (booking.email || booking.phone)) tkShowRequest(); else tkShowDetails();
 }
 window.openTicket = () => startBooking([...state.selected], 'builder');     // Trip Builder "Send Trip Request on WhatsApp"
 window.bookTour   = id => startBooking([id], 'card');                       // tour card "Book now"
@@ -3634,18 +3803,287 @@ $('#tkConfirm').onclick = () => {
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(ticketMessage(booking))}`, '_blank', 'noopener');
   booking.sent = true; renderTicket();
 };
-$('#tkPrint').onclick = () => {
-  const card = $('#tkCard .tk-card').cloneNode(true);
+function tkPrintCard(sel){
+  const src = $(sel); if (!src) return;
+  const card = src.cloneNode(true);
   card.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
   $('#printBrochure').innerHTML = '';
   $('#printBrochure').appendChild(card);
   window.print();
-};
+}
+$('#tkPrint').onclick = () => tkPrintCard('#tkCard .tk-card');
 
-/* Deep links for QR codes / follow-up messages: index.html#partners  or  index.html#review */
+/* ----- Step 2: verified CONFIRMED & PAID e-ticket (index.html?ticket=...) ----- */
+const ECDSA_KEY  = { name: 'ECDSA', namedCurve: 'P-256' };
+const ECDSA_SIGN = { name: 'ECDSA', hash: 'SHA-256' };
+const b64uEnc = bytes => { let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const b64uDec = str => { str = String(str).replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) str += '='; return Uint8Array.from(atob(str), c => c.charCodeAt(0)); };
+const fmtDateEn = v => new Date(v + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const cryptoReady = () => !!(window.crypto && crypto.subtle);
+function ticketLink(token){ return (TICKET_BASE_URL || (location.origin + location.pathname)) + '?ticket=' + token; }
+
+function validTicketPayload(p){
+  const iso = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+  return !!p && p.v === 1 && typeof p.r === 'string' && /^MSZ-\d{4}-[A-Z0-9]{4,8}$/.test(p.r)
+    && typeof p.n === 'string' && p.n.trim() !== '' && typeof p.t === 'string' && p.t.trim() !== ''
+    && iso(p.d) && (p.e === undefined || iso(p.e)) && Number.isInteger(p.g) && p.g >= 1 && p.g <= 99
+    && p.s === TICKET_STATUS;
+}
+async function verifyTicketToken(token){
+  if (!MISOZI_TICKET_PUBLIC_KEY) return { state: 'nokey' };
+  if (!cryptoReady()) return { state: 'nocrypto' };
+  const [body, sig, extra] = String(token || '').split('.');
+  if (!body || !sig || extra !== undefined) return { state: 'invalid' };
+  try {
+    const pub = { kty: 'EC', crv: 'P-256', x: MISOZI_TICKET_PUBLIC_KEY.x, y: MISOZI_TICKET_PUBLIC_KEY.y };
+    const key = await crypto.subtle.importKey('jwk', pub, ECDSA_KEY, false, ['verify']);
+    const ok = await crypto.subtle.verify(ECDSA_SIGN, key, b64uDec(sig), new TextEncoder().encode(body));
+    if (!ok) return { state: 'invalid' };
+    const p = JSON.parse(new TextDecoder().decode(b64uDec(body)));
+    return validTicketPayload(p) ? { state: 'ok', p } : { state: 'invalid' };
+  } catch (e) { return { state: 'invalid' }; }
+}
+/* What the QR code contains: the ticket details + the signed link that proves it is genuine */
+function ticketQrText(p, token){
+  const dates = p.e && p.e !== p.d ? `${fmtDateEn(p.d)} - ${fmtDateEn(p.e)}` : fmtDateEn(p.d);
+  return [
+    'MISOZI SAFARI E-TICKET',
+    'REF: ' + p.r,
+    'GUEST: ' + p.n,
+    'DESTINATION: ' + p.t,
+    'DATE: ' + dates,
+    'GUESTS: ' + p.g,
+    'STATUS: ' + TICKET_STATUS,
+    'VERIFY: ' + ticketLink(token)
+  ].join('\n');
+}
+function pickupsFromText(txt){
+  const low = String(txt).toLowerCase();
+  const tours = TOURS.filter(x => low.includes(x.name.en.toLowerCase()) || low.includes(x.name.fr.toLowerCase()));
+  return ticketPickups({ lines: tours.map(tour => ({ tour })) });
+}
+function renderVerified(){
+  if (!verified) return;
+  const v = verified;
+  if (v.state === 'checking') {
+    $('#tkvActions').hidden = true;
+    $('#tkvCard').innerHTML = `<p class="mz-muted mz-center" style="padding:40px 0">${t('tkv_checking')}</p>`;
+    return;
+  }
+  if (v.state !== 'ok') {
+    $('#tkvActions').hidden = true;
+    const title = v.state === 'nokey' ? 'tkv_nokey_title' : 'tkv_bad_title';
+    const text = v.state === 'nokey' ? 'tkv_nokey_text' : v.state === 'nocrypto' ? 'tkv_nocrypto_text' : 'tkv_bad_text';
+    $('#tkvCard').innerHTML = `<div class="tk-card">
+      <div class="tk-head">${tkLogo()}<div><div class="tk-brand">Misozi Safari Tours</div><div class="tk-type">${t('tkv_check')}</div></div></div>
+      <div class="tk-body tk-invalid">
+        <span class="tk-status is-bad">${t(title)}</span>
+        <p>${t(text)}</p>
+        <a class="mz-btn mz-btn-wa" href="https://wa.me/${WA_NUMBER}" target="_blank" rel="noopener">${t('tkv_contact')}</a>
+      </div></div>`;
+    return;
+  }
+  const p = v.p;
+  const dates = p.e && p.e !== p.d ? `${fmtDate(p.d)} - ${fmtDate(p.e)}` : fmtDate(p.d);
+  const issued = p.i ? new Date(p.i * 1000).toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const picks = pickupsFromText(p.t);
+  $('#tkvActions').hidden = false;
+  $('#tkvCard').innerHTML = `<div class="tk-card">
+    <div class="tk-head">${tkLogo()}
+      <div><div class="tk-brand">Misozi Safari Tours</div><div class="tk-type">${t('tkv_type')}</div></div>
+    </div>
+    <div class="tk-body">
+      <span class="tk-status is-paid">✓ ${t('tkv_status')}</span>
+      <div class="tk-grid">
+        <div class="tk-full"><span class="tk-k">${t('tk_guest')}</span><div class="tk-v tk-big">${tkEsc(p.n)}</div></div>
+        <div><span class="tk-k">${t('tkv_ref')}</span><div class="tk-v" style="font-family:'Courier New',monospace">${tkEsc(p.r)}</div></div>
+        <div><span class="tk-k">${t('tk_guests')}</span><div class="tk-v">${p.g}</div></div>
+        <div class="tk-full"><span class="tk-k">${t('tk_date')}</span><div class="tk-v">${tkEsc(dates)}</div></div>
+        <div class="tk-full"><span class="tk-k">${t('tkv_dest')}</span><div class="tk-v">${tkEsc(p.t)}</div></div>
+        ${picks.length ? `<div class="tk-full"><span class="tk-k">${t('tk_pickup')}</span>${picks.map(k => `<div class="tk-pick">📍 ${t('tk_pick_' + k)}</div>`).join('')}</div>` : ''}
+      </div>
+    </div>
+    <div class="tk-perf"><span class="tk-notch l"></span><span class="tk-notch r"></span></div>
+    <div class="tk-stub tk-stub-center">
+      <div class="tk-qr tk-qr-lg">${qrSvgLocal(ticketQrText(p, v.token), 'M')}</div>
+      <div>
+        <div class="tk-id">${tkEsc(p.r)}</div>
+        <p class="tk-scan">${t('tkv_scan')}</p>
+        <span class="tk-verified">✓ ${t('tkv_verified')}${issued ? ` · ${t('tkv_issued')} ${tkEsc(issued)}` : ''}</span><br>
+        <span class="tk-direct">✓ ${t('tk_direct')}</span>
+      </div>
+    </div>
+  </div>`;
+}
+async function tkOpenFromUrl(token){
+  verified = { state: 'checking', token };
+  openModal('ticket'); tkPane('verified'); renderVerified();
+  const res = await verifyTicketToken(token);
+  verified = { ...res, token };
+  renderVerified();
+}
+$('#tkvPrint').onclick = () => tkPrintCard('#tkvCard .tk-card');
+
+/* ----- Staff desk (open the site with ?staff): signs confirmed e-ticket links -----
+   The private signing key is created/imported on the staff device and kept in that
+   browser's storage only. It never goes into index.html or GitHub. */
+const SF_KEY_STORE = 'misozi_ticket_signing_key';
+function sfGetKey(){ try { const j = localStorage.getItem(SF_KEY_STORE); return j ? JSON.parse(j) : null; } catch (e) { return null; } }
+function sfSetKey(jwk){ try { jwk ? localStorage.setItem(SF_KEY_STORE, JSON.stringify(jwk)) : localStorage.removeItem(SF_KEY_STORE); return true; } catch (e) { return false; } }
+const sfPublicCode = jwk => `const MISOZI_TICKET_PUBLIC_KEY = ${JSON.stringify({ kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y })};`;
+async function sfCopyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} ta.remove(); return ok; }
+}
+async function sfSign(jwk, payload){
+  const key = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y, d: jwk.d }, ECDSA_KEY, false, ['sign']);
+  const body = b64uEnc(new TextEncoder().encode(JSON.stringify(payload)));
+  const sig = new Uint8Array(await crypto.subtle.sign(ECDSA_SIGN, key, new TextEncoder().encode(body)));
+  return body + '.' + b64uEnc(sig);
+}
+function sfRender(){
+  const box = $('#sfKeyBox'), key = sfGetKey();
+  $('#sfDestList').innerHTML = TOURS.map(x => `<option value="${tkEsc(x.name.en)}"></option>`).join('');
+  $('#sfIssue').disabled = true;
+  if (!cryptoReady()) {
+    box.className = 'sf-key is-warn';
+    box.innerHTML = '<b>Secure signing is not available here.</b><p>Open the live https:// address of your website (GitHub Pages) or http://localhost, then add ?staff to the address.</p>';
+    return;
+  }
+  if (!key) {
+    box.className = 'sf-key is-warn';
+    box.innerHTML = `<b>No signing key on this device yet.</b>
+      <p>Create the company signing key <b>once</b>, on one trusted staff device. To use another device later, import a backup of the same key - don't create a second one.</p>
+      <div class="mz-two"><button type="button" class="mz-btn mz-btn-dark" id="sfGen">Create signing key</button><button type="button" class="mz-btn mz-btn-light" id="sfImpShow">Import key backup</button></div>
+      <div id="sfImpBox" hidden><textarea id="sfImpText" class="sf-code" rows="3" placeholder="Paste the key backup here"></textarea><button type="button" class="mz-btn mz-btn-light" id="sfImp">Import key</button></div>`;
+    $('#sfGen').onclick = async () => {
+      try {
+        const pair = await crypto.subtle.generateKey(ECDSA_KEY, true, ['sign', 'verify']);
+        const jwk = await crypto.subtle.exportKey('jwk', pair.privateKey);
+        if (!sfSetKey(jwk)) return toast('Could not save the key in this browser (private mode?).');
+        toast('Signing key created. Now back it up and publish the public key.');
+        sfRender();
+      } catch (e) { toast('Could not create the key in this browser.'); }
+    };
+    $('#sfImpShow').onclick = () => { $('#sfImpBox').hidden = false; $('#sfImpText').focus(); };
+    $('#sfImp').onclick = async () => {
+      try {
+        const jwk = JSON.parse($('#sfImpText').value.trim());
+        if (jwk.kty !== 'EC' || jwk.crv !== 'P-256' || !jwk.d || !jwk.x || !jwk.y) throw new Error('bad key');
+        await sfSign(jwk, { test: 1 });
+        if (!sfSetKey({ kty: 'EC', crv: 'P-256', x: jwk.x, y: jwk.y, d: jwk.d, ext: true, key_ops: ['sign'] })) throw new Error('storage');
+        toast('Signing key imported.'); sfRender();
+      } catch (e) { toast('That key backup is not valid.'); }
+    };
+    return;
+  }
+  $('#sfIssue').disabled = false;
+  const pk = MISOZI_TICKET_PUBLIC_KEY;
+  const matches = !!pk && pk.x === key.x && pk.y === key.y;
+  box.className = matches ? 'sf-key' : 'sf-key is-warn';
+  box.innerHTML = (matches
+      ? '<b>✓ Signing key active</b> - it matches the public key published on this website.'
+      : `<b>${pk ? 'The public key in index.html does not match this device\'s key.' : 'One more step: publish your public key.'}</b>
+         <p>In index.html, replace the line <code>const MISOZI_TICKET_PUBLIC_KEY = null;</code> with the line below, then push to GitHub. E-ticket links will only verify after that.</p>
+         <textarea class="sf-code" rows="3" readonly id="sfPubCode">${tkEsc(sfPublicCode(key))}</textarea>
+         <div class="sf-links"><button type="button" class="mz-link" id="sfCopyPub">Copy public key line</button></div>`)
+    + `<div class="sf-links"><button type="button" class="mz-link" id="sfBackup">Copy private key backup</button><button type="button" class="mz-link" id="sfForget">Remove key from this device</button></div>`;
+  if ($('#sfCopyPub')) $('#sfCopyPub').onclick = async () => toast(await sfCopyText(sfPublicCode(key)) ? 'Public key line copied.' : 'Copy failed - select the text and copy it.');
+  $('#sfBackup').onclick = async () => toast(await sfCopyText(JSON.stringify(key)) ? 'Private key copied - store it somewhere safe (e.g. a password manager). Never put it on the website.' : 'Copy failed.');
+  $('#sfForget').onclick = () => {
+    if (!confirm('Remove the signing key from this device? Make sure you have a backup first, or you will need a new key and must republish the public key.')) return;
+    sfSetKey(null); sfRender();
+  };
+}
+/* Quick fill from the guest's WhatsApp request message (English or French) */
+function sfParseDates(s){
+  const iso = String(s).match(/\d{4}-\d{2}-\d{2}/g);
+  if (iso) return iso;
+  const out = [], re = /(\d{1,2})\s+([^\s\d]+)\s+(\d{4})/g; let m;
+  while ((m = re.exec(s))) {
+    const w = m[2].toLowerCase().normalize('NFD').replace(/[̀-ͯ.]/g, '');
+    const mo = /^(juil|jul)/.test(w) ? 7 : /^(juin|jun)/.test(w) ? 6
+      : ({ jan:1, fev:2, feb:2, mar:3, avr:4, apr:4, mai:5, may:5, aou:8, aug:8, sep:9, oct:10, nov:11, dec:12 })[w.slice(0, 3)];
+    if (mo) out.push(`${m[3]}-${String(mo).padStart(2, '0')}-${String(m[1]).padStart(2, '0')}`);
+  }
+  return out;
+}
+$('#sfParse').onclick = () => {
+  const txt = $('#sfPaste').value;
+  if (!txt.trim()) return toast('Paste the guest\'s WhatsApp message first.');
+  const labels = k => [I18N.en[k], I18N.fr[k]].filter(Boolean).map(s => s.toLowerCase());
+  const lines = txt.split('\n');
+  const field = (...keys) => {
+    for (const line of lines) {
+      const m = line.replace(/\*/g, '').match(/^\s*([^:]+?)\s*:\s*(.+)$/);
+      if (m && keys.some(k => labels(k).includes(m[1].trim().toLowerCase()))) return m[2].trim();
+    }
+    return '';
+  };
+  const ref = (txt.match(/MSZ-\d{4}-[A-Z0-9]{4,8}/i) || [''])[0].toUpperCase();
+  const tours = [];
+  lines.forEach(line => {
+    const m = line.match(/^\s*\d+\.\s+(.+?)\s+\([^)]*\)\s+-\s+\$/);
+    if (m) { const tour = TOURS.find(x => x.name.en === m[1] || x.name.fr === m[1]); tours.push(tour ? tour.name.en : m[1]); }
+  });
+  const dates = sfParseDates(field('tkr_date', 'wa_dates'));
+  const guests = parseInt(field('wa_group'), 10);
+  if (ref) $('#sfRef').value = ref;
+  const name = field('tkr_fullname', 'wa_name'); if (name) $('#sfName').value = name;
+  if (tours.length) $('#sfDest').value = tours.join('; ');
+  if (dates[0]) $('#sfStart').value = dates[0];
+  $('#sfEnd').value = dates[1] || '';
+  if (guests) $('#sfGuests').value = guests;
+  const phone = field('tkr_phone'); if (phone) $('#sfPhone').value = phone;
+  toast(ref ? 'Form filled - please check every field.' : 'Some details were not found - please fill them in.');
+};
+$('#sfForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const key = sfGetKey();
+  if (!key) return toast('Set up the signing key first.');
+  const ref = $('#sfRef').value.trim().toUpperCase(), name = $('#sfName').value.trim(), dest = $('#sfDest').value.trim();
+  const start = $('#sfStart').value, end = $('#sfEnd').value, g = parseInt($('#sfGuests').value, 10);
+  const fail = (id, msg) => { const el = document.getElementById(id); el.classList.add('mz-invalid'); el.focus(); toast(msg); };
+  if (!/^MSZ-\d{4}-[A-Z0-9]{4,8}$/.test(ref)) return fail('sfRef', 'Enter the Booking Reference, e.g. MSZ-2026-K7Q4.');
+  if (!name) return fail('sfName', 'Enter the guest\'s name.');
+  if (!dest) return fail('sfDest', 'Enter the destination / package.');
+  if (!start) return fail('sfStart', 'Enter the travel date.');
+  if (end && end < start) return fail('sfEnd', 'End date must be after the travel date.');
+  if (!(g >= 1 && g <= 99)) return fail('sfGuests', 'Enter the number of guests.');
+  if (!$('#sfPaid').checked) return toast('Tick the box to confirm payment has been received.');
+  const p = { v: 1, r: ref, n: name, t: dest, d: start, g, s: TICKET_STATUS, i: Math.floor(Date.now() / 1000) };
+  if (end && end !== start) p.e = end;
+  let token;
+  try { token = await sfSign(key, p); } catch (err) { return toast('Could not sign the ticket on this device.'); }
+  const link = ticketLink(token);
+  $('#sfLink').value = link; $('#sfOpen').href = link;
+  $('#sfOut').hidden = false; $('#sfPaid').checked = false;
+  $('#sfWa').onclick = () => {
+    const raw = $('#sfPhone').value.trim();
+    const rw = raw ? rwMobile(raw) : null;
+    const digits = rw ? rw.intl.replace(/\D/g, '') : raw.replace(/[^\d]/g, '').replace(/^00/, '');
+    const dates = p.e ? `${fmtDateEn(p.d)} - ${fmtDateEn(p.e)}` : fmtDateEn(p.d);
+    const msg = [
+      `Muraho ${name}! Thank you - your payment has been received and your Misozi Safari booking *${ref}* is *CONFIRMED & PAID*.`, '',
+      `*Destination:* ${dest}`, `*Date:* ${dates}`, `*Guests:* ${g}`, '',
+      'Your official e-ticket (show the QR code to your guide at pickup):', link, '',
+      pickupsFromText(dest).includes('musanze') ? 'Meeting point: Musanze Food Court - our guides wear beige Misozi Safari t-shirts.\n' : null,
+      'Murakoze! - Misozi Safari Tours'
+    ].filter(x => x !== null).join('\n');
+    window.open(`https://wa.me/${digits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  };
+  $('#sfOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+['sfRef', 'sfName', 'sfDest', 'sfStart', 'sfEnd', 'sfGuests'].forEach(id => document.getElementById(id).addEventListener('input', () => document.getElementById(id).classList.remove('mz-invalid')));
+$('#sfCopy').onclick = async () => toast(await sfCopyText($('#sfLink').value) ? 'E-ticket link copied.' : 'Copy failed - select the link and copy it.');
+
+/* Deep links: index.html#partners, #review, ?ticket=... (confirmed e-ticket), ?staff (staff desk) */
 window.addEventListener('load', () => {
+  const qs = new URLSearchParams(location.search);
   if (location.hash === '#partners') openModal('partner');
   if (location.hash === '#review') openModal('review');
+  if (qs.has('ticket')) tkOpenFromUrl(qs.get('ticket'));
+  else if (qs.has('staff') || location.hash === '#staff') openModal('staff');
 });
 </script>
 <script>
