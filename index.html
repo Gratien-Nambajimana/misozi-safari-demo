@@ -2013,7 +2013,7 @@ body.mz-lock { overflow: hidden; }
 <header id="top" class="fixed inset-x-0 top-0 z-50 bg-white/90 backdrop-blur border-b border-sand-200">
   <nav class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
     <a href="#top" class="flex items-center gap-2">
-      <img src="images/logo (1).png" alt="Misozi Safari Tours" class="brand-logo">
+      <img src="images/logo (1).webp" alt="Misozi Safari Tours" class="brand-logo">
       <span class="leading-tight brand-text">
         <span class="block font-display font-bold text-lg text-forest-800">Misozi Safari</span>
         <span class="block text-[11px] uppercase tracking-[.2em] text-terra-500 -mt-0.5">Tours · Rwanda</span>
@@ -2180,7 +2180,7 @@ body.mz-lock { overflow: hidden; }
 <section id="meet" class="py-20 scroll-mt-16 bg-sand-50">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
     <div class="relative">
-      <img src="images/musanze food court 1.jxl" alt="Musanze Food Court, the Misozi Safari meeting point" class="rounded-3xl w-full h-[420px] object-cover shadow-lg" loading="lazy" onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'images/musanze food court 1.jpg'; } else { imgFallback(this, 'Misozi Safari'); }">
+      <img src="images/musanze food court 1.webp" alt="Musanze Food Court, the Misozi Safari meeting point" class="rounded-3xl w-full h-[420px] object-cover shadow-lg" loading="lazy" onerror="if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'images/musanze food court 1.webp'; } else { imgFallback(this, 'Misozi Safari'); }">
       <div class="absolute -bottom-6 left-6 right-6 sm:right-auto bg-white rounded-2xl shadow-xl p-5 border border-sand-200 max-w-sm">
         <div class="flex items-start gap-3">
           <div class="w-10 h-10 rounded-full bg-terra-500/10 text-terra-500 grid place-items-center shrink-0">
@@ -2378,7 +2378,7 @@ body.mz-lock { overflow: hidden; }
     <!-- Step 1: guest details -->
     <form id="tkDetails" class="tk-details" novalidate>
       <div class="tk-dhead">
-        <span class="tk-logo tk-logo-light"><img src="images/logo (1).png" alt="Misozi Safari Tours" onerror="this.parentNode.innerHTML = TK_FALLBACK_LOGO"></span>
+        <span class="tk-logo tk-logo-light"><img src="images/logo (1).webp" alt="Misozi Safari Tours" onerror="this.parentNode.innerHTML = TK_FALLBACK_LOGO"></span>
         <div><div class="tk-brand">Misozi Safari Tours</div><div id="tkTitle" class="tk-type" data-i18n="tk_title">Digital Safari Ticket</div></div>
       </div>
       <p class="tk-dsub" data-i18n="tk_details_sub">Add your details to create your boarding pass.</p>
@@ -2441,67 +2441,67 @@ const REGIONS = {
 
 // Prices are INDICATIVE (USD). Edit freely. per: 'person' or 'vehicle'.
 const TOURS = [
-  { id:'twin', region:'north', price:45, per:'person', imgs:['images/burera lake.jxl', 'images/lake burera.jxl', 'images/lake ruhondo.jxl', 'images/Ruhondo water.jxl', 'images/boat tour.jxl', 'images/island hike.jxl', 'images/bb9umy2bmbfstvaflos6.jxl'],
+  { id:'twin', region:'north', price:45, per:'person', imgs:['images/burera lake.webp', 'images/lake burera.webp', 'images/lake ruhondo.webp', 'images/Ruhondo water.webp', 'images/boat tour.webp', 'images/island hike.webp', 'images/bb9umy2bmbfstvaflos6.webp'],
     name:{en:'Twin Lakes Burera & Ruhondo', fr:'Lacs jumeaux Burera et Ruhondo'},
     dur:{en:'2-3 hours', fr:'2-3 heures'},
     desc:{en:'A peaceful canoe tour across the Twin Lakes with a sunset option. Spot birds, glide past fishing villages and island homes. Guide and life jackets included.',
           fr:'Une balade paisible en pirogue sur les lacs jumeaux, avec option coucher de soleil. Observation des oiseaux et passage devant les villages de pêcheurs. Guide et gilets de sauvetage inclus.'},
     tags:{en:['Canoe','Sunset','Birding'], fr:['Pirogue','Coucher de soleil','Oiseaux']} },
-  { id:'crafts', region:'north', price:35, per:'person', imgs:['images/local market.jxl'],
+  { id:'crafts', region:'north', price:35, per:'person', imgs:['images/local market.webp'],
     name:{en:'Crafts Work & Weaving', fr:'Artisanat et tissage'},
     dur:{en:'2-3 hours', fr:'2-3 heures'},
     desc:{en:'Hands-on Irebe basket weaving with local artisans using sisal, banana leaves and papyrus. Visit the local gallery and take home what you make.',
           fr:'Atelier de tissage de paniers Irebe avec des artisans locaux, en sisal, feuilles de bananier et papyrus. Visite de la galerie locale - repartez avec votre création.'},
     tags:{en:['Hands-on','Culture','Community'], fr:['Atelier','Culture','Communauté']} },
-  { id:'akagera', region:'east', price:250, per:'person', imgs:['images/akagera.jpg'],
+  { id:'akagera', region:'east', price:250, per:'person', imgs:['images/akagera.webp'],
     name:{en:'Akagera National Park', fr:'Parc national de l\'Akagera'},
     dur:{en:'Full day or overnight', fr:'Journée ou nuitée'},
     desc:{en:'Rwanda\'s Big Five savannah. Game drives for lions, elephants, rhinos and giraffes, a boat safari on Lake Ihema with hippos and crocodiles, plus optional night drives.',
           fr:'La savane des Big Five du Rwanda. Safaris en véhicule (lions, éléphants, rhinocéros, girafes), croisière sur le lac Ihema avec hippopotames et crocodiles, safari de nuit en option.'},
     tags:{en:['Big Five','Boat safari','Night drive'], fr:['Big Five','Safari en bateau','Safari de nuit']} },
-  { id:'mbwe', region:'north', price:30, per:'person', imgs:['images/mbwe mountain hike.jxl', 'images/hiking.jxl', 'images/mountains.jxl', 'images/waterfall.jxl'],
+  { id:'mbwe', region:'north', price:30, per:'person', imgs:['images/mbwe mountain hike.webp', 'images/hiking.webp', 'images/mountains.webp', 'images/waterfall.webp'],
     name:{en:'Mountain MBWE Hike', fr:'Randonnée du mont MBWE'},
     dur:{en:'2-3 hours', fr:'2-3 heures'},
     desc:{en:'A guided hike through farms and villages up to panoramic views of the Twin Lakes, the Virunga volcanoes and, on clear days, all the way towards Kigali.',
           fr:'Randonnée guidée à travers champs et villages jusqu\'à des vues panoramiques sur les lacs jumeaux, les volcans des Virunga et, par temps clair, jusqu\'à Kigali.'},
     tags:{en:['Hiking','Villages','Viewpoints'], fr:['Randonnée','Villages','Panoramas']} },
-  { id:'airport', region:'kigali', price:60, per:'vehicle', imgs:['images/kanombe airport.jpg'],
+  { id:'airport', region:'kigali', price:60, per:'vehicle', imgs:['images/kanombe airport.webp'],
     name:{en:'Kanombe Airport Transfers', fr:'Transferts aéroport de Kanombe'},
     dur:{en:'On arrival / departure', fr:'À l\'arrivée / au départ'},
     desc:{en:'Smooth pickup and drop-off at Kigali International Airport (Kanombe) to your hotel in Kigali, Musanze or Akagera. Price shown is for Kigali; longer routes are quoted on request.',
           fr:'Accueil et dépose à l\'aéroport international de Kigali (Kanombe) vers votre hôtel à Kigali, Musanze ou Akagera. Prix indiqué pour Kigali ; trajets plus longs sur devis.'},
     tags:{en:['Meet & greet','Private car'], fr:['Accueil','Voiture privée']} },
-  { id:'kigalicity', region:'kigali', price:60, per:'person', imgs:['images/kigali city tour.jxl'],
+  { id:'kigalicity', region:'kigali', price:60, per:'person', imgs:['images/kigali city tour.webp'],
     name:{en:'Kigali City Tour', fr:'Visite de Kigali'},
     dur:{en:'Half or full day', fr:'Demi-journée ou journée'},
     desc:{en:'The Kigali Genocide Memorial, colourful Kimironko Market, a local coffee tasting and the city\'s art galleries - one of Africa\'s cleanest, greenest capitals.',
           fr:'Le Mémorial du génocide de Kigali, le marché coloré de Kimironko, une dégustation de café local et les galeries d\'art - l\'une des capitales les plus propres et vertes d\'Afrique.'},
     tags:{en:['History','Markets','Coffee'], fr:['Histoire','Marchés','Café']} },
-  { id:'kivu', region:'west', price:180, per:'person', imgs:['images/lake kivu.jpg'],
+  { id:'kivu', region:'west', price:180, per:'person', imgs:['images/lake kivu.webp'],
     name:{en:'Lake Kivu', fr:'Lac Kivu'},
     dur:{en:'Full day or 2 days', fr:'1 à 2 jours'},
     desc:{en:'Relax on the shores of Lake Kivu at Gisenyi, Kibuye or Rusizi. Boat rides to the islands, kayaking, and sunset on the beach.',
           fr:'Détente au bord du lac Kivu à Gisenyi, Kibuye ou Rusizi. Balades en bateau vers les îles, kayak et coucher de soleil sur la plage.'},
     tags:{en:['Boat ride','Kayaking','Beach'], fr:['Bateau','Kayak','Plage']} },
-  { id:'caves', region:'north', price:50, per:'person', imgs:['images/musanze caves.jxl', 'images/cave.jxl'],
+  { id:'caves', region:'north', price:50, per:'person', imgs:['images/musanze caves.webp', 'images/cave.webp'],
     name:{en:'Musanze Caves', fr:'Grottes de Musanze'},
     dur:{en:'1-2 hours', fr:'1-2 heures'},
     desc:{en:'A guided walk through ancient volcanic lava tunnels beneath Musanze. Helmets and lights provided.',
           fr:'Marche guidée dans d\'anciens tunnels de lave volcanique sous Musanze. Casques et lampes fournis.'},
     tags:{en:['Volcanic','Geology','Short trip'], fr:['Volcanique','Géologie','Courte visite']} },
-  { id:'nyungwe', region:'south', price:300, per:'person', imgs:['images/nyungwe forest.jpg'],
+  { id:'nyungwe', region:'south', price:300, per:'person', imgs:['images/nyungwe forest.webp'],
     name:{en:'Nyungwe Forest National Park', fr:'Parc national de Nyungwe'},
     dur:{en:'2-3 days recommended', fr:'2-3 jours conseillés'},
     desc:{en:'Ancient montane rainforest: the 70 m high Canopy Walkway, chimpanzee trekking, 13 primate species and beautiful waterfalls.',
           fr:'Forêt tropicale de montagne millénaire : passerelle suspendue à 70 m de haut, pistage des chimpanzés, 13 espèces de primates et de belles cascades.'},
     tags:{en:['Canopy walk','Chimpanzees','Waterfalls'], fr:['Canopée','Chimpanzés','Cascades']} },
-  { id:'parliament', region:'kigali', price:20, per:'person', imgs:['images/rwanda parliament.jpg'],
+  { id:'parliament', region:'kigali', price:20, per:'person', imgs:['images/rwanda parliament.webp'],
     name:{en:'Parliament of Rwanda', fr:'Parlement du Rwanda'},
     dur:{en:'Under 1 hour', fr:'Moins d\'1 heure'},
     desc:{en:'A photo stop on Kimihurura hill and the story of Rwanda\'s rebuilding after 1994. Easy to combine with the Kigali City Tour.',
           fr:'Arrêt photo sur la colline de Kimihurura et récit de la reconstruction du Rwanda après 1994. Idéal à combiner avec la visite de Kigali.'},
     tags:{en:['History','Photo stop'], fr:['Histoire','Arrêt photo']} },
-  { id:'volcanoes', region:'north', price:1600, per:'person', imgs:['images/gorilla trekling.jpg', 'images/gorilla.jxl', 'images/golden monkey.jxl', 'images/bisoke hiking.jxl', 'images/Bisoke.jxl', 'images/creater lake.jxl'],
+  { id:'volcanoes', region:'north', price:1600, per:'person', imgs:['images/gorilla trekling.webp', 'images/gorilla.webp', 'images/golden monkey.webp', 'images/bisoke hiking.webp', 'images/Bisoke.webp', 'images/creater lake.webp'],
     name:{en:'Volcanoes National Park', fr:'Parc national des Volcans'},
     dur:{en:'Full day', fr:'Journée complète'},
     desc:{en:'Mountain gorilla trekking (permit included in the indicative price), golden monkeys, hikes up Mount Bisoke or Karisimbi, and a visit to the Ellen DeGeneres Campus of the Dian Fossey Gorilla Fund.',
@@ -3004,7 +3004,7 @@ const pdfSafe = s => String(s).replace(/[–—]/g,'-').replace(/[‘’]/g,"'")
 /* Brochure logo: turned into a PNG data URL so jsPDF can embed it.
    (If the browser blocks this - e.g. Chrome opening the page straight from disk via file:// -
    the PDF is still created, just with the text-only header.) */
-const LOGO_SRC = 'images/logo (1).png';
+const LOGO_SRC = 'images/logo (1).webp';
 let logoCache;
 function loadLogoData(){
   if (logoCache !== undefined) return Promise.resolve(logoCache);
